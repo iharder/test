@@ -1,0 +1,14 @@
+schema: spec-driven
+
+# Project context (shown to AI when creating artifacts)
+context: |
+  This repository is a writing project (using OpenSpec to plan and draft content).
+  We use OpenSpec's spec-driven workflow: explore -> propose -> apply -> archive.
+  Default working language is Chinese unless the user says otherwise.
+  "Capabilities"/"specs" describe content deliverables (articles/chapters/outlines),
+  not software features.
+
+# Per-artifact rules (optional)
+rules:
+  proposal:
+    - Keep the proposal focused on WHY and WHAT, not prose drafting.
