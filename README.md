@@ -1,20 +1,28 @@
-# 网文写作项目
+# 写作项目（OpenSpec 驱动）
 
-这是一个用于**写网络小说（网文）**的仓库，不是软件工程项目。这里没有应用、依赖、测试或构建系统，"运行"项目指的是用下面的写作技能来规划、设定和写正文。
+这是一个**写作项目**，用 [OpenSpec](https://github.com/Fission-AI/OpenSpec) 的规格驱动工作流来规划与起草内容（文章/章节/大纲）。这里没有应用、依赖编译或构建系统。
 
-## 写作技能（Cursor Skills）
+## 工作流
 
-技能位于 `.cursor/skills/webnovel-*/SKILL.md`，会根据其 `description` 自动被 Cursor 识别调用：
+OpenSpec 已初始化（`--tools cursor`），可用的 Cursor 斜杠命令：
 
-| 技能 | 用途 |
+| 命令 | 用途 |
 | --- | --- |
-| `webnovel-planning` | 立项、卖点、金手指、爽点节奏、卷纲 |
-| `webnovel-worldbuilding` | 世界观与力量体系设定 |
-| `webnovel-characters` | 人物设定与成长弧线 |
-| `webnovel-chapter` | 单章正文写作与章节钩子 |
-| `webnovel-consistency` | 连载一致性 / 伏笔回收校验 |
-| `webnovel-project-structure` | 文件组织规范（manuscript 放在 `novel/`） |
+| `/opsx:explore` | **探索模式**：先想清楚要写什么（思考伙伴，不落笔实现） |
+| `/opsx:propose` | 基于探索结论生成提案（proposal/design/specs/tasks） |
+| `/opsx:apply` | 按 tasks 实际动笔产出内容 |
+| `/opsx:archive` | 完成后归档变更并更新主 specs |
+| `/opsx:sync` | 同步 specs |
 
-## 目录约定
+推荐顺序：`explore → propose → apply → archive`。
 
-正文与设定按 `webnovel-project-structure` 的约定放在 `novel/` 下（设定在 `novel/00-设定/`，正文在 `novel/正文/`）。开新书时由 `webnovel-planning` + `webnovel-project-structure` 生成骨架。
+## 目录
+
+- `openspec/config.yaml` — 项目上下文与规则（写作项目，默认中文）。
+- `openspec/changes/` — 进行中的变更（提案/设计/规格/任务）。
+- `openspec/specs/` — 已归档的能力规格（内容交付物）。
+- `.cursor/commands/opsx-*.md`、`.cursor/skills/openspec-*` — Cursor 集成。
+
+## 起步
+
+在 Cursor 里先运行 `/opsx:explore "你想写的主题"` 进入探索模式，把要写的内容想清楚，再 `/opsx:propose` 立项、`/opsx:apply` 动笔。

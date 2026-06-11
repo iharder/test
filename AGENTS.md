@@ -1,27 +1,43 @@
 # AGENTS.md
 
-This repository is a **web-novel (网文) writing project**, not a software project. There is
-**no application, package manifest, dependency list, test suite, lint config, or build
-system** — and none is needed.
+This repository is a **writing project driven by OpenSpec** (spec-driven planning for
+content: articles / chapters / outlines), not a software project. There is no app, test,
+build, or lint to run.
 
-## Writing skills
+## OpenSpec
 
-Custom Cursor skills for web-novel writing live under `.cursor/skills/webnovel-*` and are
-picked up automatically by their `description` frontmatter (no install step — they are plain
-Markdown):
+OpenSpec (`@fission-ai/openspec`) is installed as a **global npm CLI** (not committed to the
+repo) and initialized for Cursor.
 
-- `webnovel-planning` — 立项、卖点、金手指、卷纲。
-- `webnovel-worldbuilding` — 世界观与力量体系。
-- `webnovel-characters` — 人物设定与成长弧线。
-- `webnovel-chapter` — 单章正文写作。
-- `webnovel-consistency` — 连载一致性 / 伏笔校验。
-- `webnovel-project-structure` — 文件组织规范（manuscript 放在 `novel/`）。
+- Committed files: `openspec/config.yaml`, `.cursor/commands/opsx-*.md`, and the
+  `openspec-*` skills under `.cursor/skills/`.
+- Cursor slash commands: `/opsx:explore`, `/opsx:propose`, `/opsx:apply`, `/opsx:archive`,
+  `/opsx:sync`. Recommended order: explore → propose → apply → archive.
+- CLI examples: `openspec list`, `openspec list --specs`, `openspec --version`,
+  `openspec new change "<kebab-name>"`, `openspec status --change "<name>" --json`,
+  `openspec validate <name>`.
+
+### Workflow notes
+
+- **Explore mode** (`/opsx:explore`) is a *thinking* stance: read/investigate and capture
+  decisions into OpenSpec artifacts, but do NOT draft the final content there. Draft content
+  during `/opsx:apply`.
+- Change names must be **kebab-case** (no underscores).
+- Spec requirements must contain **SHALL** or **MUST** and at least one `#### Scenario:` block,
+  or `openspec validate` fails. (English keywords even when the prose is Chinese.)
+- `openspec/config.yaml` `context`/`rules` are injected into `openspec instructions` output —
+  edit it to steer proposal/spec generation.
 
 ## Cursor Cloud specific instructions
 
-- There is no app/test/build/lint here — it's a writing repo. "Running" the project means using
-  the writing skills above to plan and draft chapters under `novel/` (设定放 `novel/00-设定/`，
-  正文放 `novel/正文/`，章节命名 `第NNN章-<标题>.md`)。
-- The skills are dependency-free Markdown, so the startup update script is a no-op unless a
-  `package.json` is later added.
-- Default working language is Chinese; follow the user's preferred tone, POV, and naming.
+- There is no app/test/build/lint here. "Running" the project means using the OpenSpec
+  commands above to plan and draft content; `openspec/changes/` holds in-progress work and
+  `openspec/specs/` holds archived specs.
+- The `openspec` CLI lives at `~/.npm-global/bin` (npm global `prefix` is set to
+  `~/.npm-global` in `~/.npmrc`); `~/.bashrc` adds it to `PATH`. If `openspec` is not found in a
+  fresh shell, run `export PATH="$HOME/.npm-global/bin:$PATH"`.
+- `npm` comes from nvm while the active node is `/exec-daemon/node`, so npm prints a harmless
+  warning ("globalconfig/prefix ... incompatible with nvm") — ignore it.
+- The startup update script reinstalls the global `openspec` CLI (it is not persisted in the
+  repo), so the committed commands/skills keep working.
+- Default working language is Chinese; follow the user's preferred tone and POV.
